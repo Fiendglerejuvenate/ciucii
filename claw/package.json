@@ -1,0 +1,58 @@
+{
+  "name": "dexbot2-claw",
+  "version": "1.9.0",
+  "private": true,
+  "description": "Claw bridge and runtime integration layer for BitShares and DEXBot2.",
+  "type": "module",
+  "main": "../dist/claw/index.js",
+  "peerDependencies": {
+    "openclaw": ">=2026.3.27"
+  },
+  "peerDependenciesMeta": {
+    "openclaw": {
+      "optional": true
+    }
+  },
+  "openclaw": {
+    "extensions": [
+      "../dist/claw/runtimes/openclaw-plugin/index.js"
+    ]
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && cp tests/package.json ../dist/claw/tests/package.json",
+    "example:connection": "npm run build && node ../dist/claw/examples/connection_test.js",
+    "example:claw-infra": "npm run build && node ../dist/claw/examples/claw_infra_example.js",
+    "example:claw-consumer": "npm run build && node ../dist/claw/examples/claw_consumer_example.js",
+    "example:claw-profiles": "npm run build && node ../dist/claw/examples/claw_profiles_example.js",
+    "example:honest-ecosystem": "npm run build && node ../dist/claw/examples/honest_ecosystem_example.js",
+    "example:memu-integration": "npm run build && node ../dist/claw/examples/memu_integration_example.js",
+    "example:position-manager": "npm run build && node ../dist/claw/examples/position_manager_cli.js",
+    "example:short-mpa-bts": "npm run build && node ../dist/claw/examples/short_mpa_bts_strategy.js",
+    "claw:bridge": "npm run build && node ../dist/claw/scripts/claw_bridge.js",
+    "claw:mcp": "npm run build && node ../dist/claw/scripts/claw_mcp_server.js",
+    "claw:skill": "npm run build && node ../dist/claw/scripts/claw_skill_md.js",
+    "openfang:bridge": "npm run build && node ../dist/claw/scripts/claw_bridge.js --runtime openfang",
+    "openfang:skill": "npm run build && node ../dist/claw/scripts/claw_skill_md.js --runtime openfang",
+    "nanobot:skill": "npm run build && node ../dist/claw/scripts/claw_skill_md.js --runtime nanobot",
+    "nanoclaw:bridge": "npm run build && node ../dist/claw/scripts/claw_bridge.js --runtime nanoclaw",
+    "nanoclaw:skill": "npm run build && node ../dist/claw/scripts/claw_skill_md.js --runtime nanoclaw",
+    "picoclaw:skill": "npm run build && node ../dist/claw/scripts/claw_skill_md.js --runtime picoclaw",
+    "openclaw:skill": "npm run build && node ../dist/claw/scripts/claw_skill_md.js --runtime openclaw",
+    "nullclaw:bridge": "npm run build && node ../dist/claw/scripts/claw_bridge.js --runtime nullclaw",
+    "nullclaw:skill": "npm run build && node ../dist/claw/scripts/claw_skill_md.js --runtime nullclaw",
+    "zeroclaw:bridge": "npm run build && node ../dist/claw/scripts/claw_bridge.js --runtime zeroclaw",
+    "zeroclaw:skill": "npm run build && node ../dist/claw/scripts/claw_skill_md.js --runtime zeroclaw",
+    "hermes:bridge": "npm run build && node ../dist/claw/scripts/claw_bridge.js --runtime hermes",
+    "hermes:skill": "npm run build && node ../dist/claw/scripts/claw_skill_md.js --runtime hermes",
+    "memu:bridge": "npm run build && node ../dist/claw/scripts/memu_mcp_server.js",
+    "memu:mcp": "npm run build && node ../dist/claw/scripts/memu_mcp_server.js",
+    "memu:skill": "npm run build && node ../dist/claw/scripts/claw_skill_md.js --runtime memu",
+    "memu:status": "npm run build && node --input-type=module -e \"const {runMemuCommand}=await import('../dist/claw/modules/memu_bridge.js');runMemuCommand('status').then(r=>console.log(JSON.stringify(r,null,2))).catch(e=>console.error(e.message))\"",
+    "service:position-watch": "npm run build && node ../dist/claw/modules/position_manager_watch.js",
+    "pm2:start": "npm run build && pm2 start ecosystem.config.cjs",
+    "pm2:stop": "pm2 stop ecosystem.config.cjs",
+    "report:honest-assets": "npm run build && node ../dist/claw/scripts/honest_assets_report.js",
+    "test": "npm run build && node ../dist/claw/tests/test_claw_regressions.js && node ../dist/claw/tests/test_claw_state_store.js && node ../dist/claw/tests/test_dexbot_profiles.js && node ../dist/claw/tests/test_position_manager_watch_health.js && node ../dist/claw/tests/test_claw_bridge.js && node ../dist/claw/tests/test_memu_bridge.js && node ../dist/claw/tests/test_short_mpa_strategy.js && node ../dist/claw/tests/test_position_health.js && node ../dist/claw/tests/test_claw_chain_layer.js && node ../dist/claw/tests/test_claw_domain_logic.js && node ../dist/claw/tests/test_claw_catalog_and_credentials.js && node ../dist/claw/tests/test_claw_data_flow.js && node ../dist/claw/tests/test_position_manager.js && node ../dist/claw/tests/test_claw_skill_generation.js && node ../dist/claw/tests/test_claw_manifest_and_matrix.js && node ../dist/claw/tests/test_claw_mcp_transport.js && node ../dist/claw/tests/test_nullclaw_tmp_integration.js",
+    "check": "npm run build && node --input-type=module -e \"await import('../dist/claw/index.js')\" && node -c ecosystem.config.cjs && node -c ../dist/claw/runtimes/openclaw-plugin/index.js"
+  }
+}

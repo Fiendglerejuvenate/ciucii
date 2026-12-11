@@ -1,0 +1,64 @@
+# Account files (Bots, Keys, Orders)
+profiles/
+
+# Config files: tracked example files live under examples/ (use profiles/ for real secrets)
+# The actual runtime secrets belong in profiles/ which is already ignored above
+
+# Node.js
+node_modules/
+npm-debug.log*
+
+# OS generated files
+.DS_Store
+Thumbs.db
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+
+*.log
+
+.env.pm2
+
+.claude/
+
+.gemini/
+
+.antigravitycli/
+
+*.html
+!docs/fill_handling_animation.html
+analysis/**/*.json
+market_adapter/**/*.json
+!**/package.json
+!**/package-lock.json
+!analysis/tsconfig.json
+
+# Test temporary files
+tests/tmp/
+tmp/
+test-results/
+playwright-report/
+
+# Generated files
+opencode.json
+
+# Local helper artifacts
+.dexbot-aliases
+.codex
+.npmrc
+
+# Agent local-history undo sidecars (no-session runs resolve the session dir to cwd)
+local-history/
+
+# Market adapter runtime/user-specific artifacts
+market_adapter/data/
+market_adapter/state/
+
+# Claw runtime/user-specific artifacts
+claw/data/
+
+dist/

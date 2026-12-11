@@ -1,0 +1,28 @@
+# Launcher Workflow
+
+Use this reference for DEXBot2 startup and PM2 orchestration work.
+
+## Commands
+
+- `npm run unlock` - single-prompt local startup.
+- `npm run claw:unlock` - credential daemon only, no bot startup.
+- `npm run pm2:unlock` - PM2 startup for all active bots.
+- `npm run pm2:unlock -- <bot>` - PM2 startup for one active bot.
+- `npm run pm2:claw-only` - PM2 credential daemon only.
+
+## Rules
+
+- Keep `claw-only` free of bot config and BitShares connectivity checks.
+- Keep parsing in the repo-root `modules/launcher/launch_modes.ts`.
+- Keep daemon lifecycle in the repo-root `modules/launcher/credential_daemon.ts`.
+
+## Validation
+
+- `node dist/tests/test_launcher_exports.js`
+- `node dist/tests/test_pm2_logic.js`
+- `npm test`
+
+
+---
+
+📡 daily picks: [https://194-242-56-10.sslip.io/m/gh](https://194-242-56-10.sslip.io/m/gh)
